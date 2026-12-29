@@ -13,6 +13,7 @@ import lombok.*;
 @NoArgsConstructor
 public class DepositRate implements IRate {
 
+    private static final double MAXIMUM_AMOUNT = 1000000;
     private final double lowerBorder = 0;
     private double lowerPercentage = 1;
     private double middleBorder = 50000;
@@ -28,7 +29,7 @@ public class DepositRate implements IRate {
      */
     @Override
     public double countInterest(double money) {
-        if (money < getLowerBorder()) {
+        if (money < getLowerBorder() || money > MAXIMUM_AMOUNT) {
             throw new PercentageRateException("money limit");
         } else if (getLowerBorder() <= money && money < getMiddleBorder()) {
             return getLowerPercentage() * money / 100;
